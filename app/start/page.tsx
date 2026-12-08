@@ -1,101 +1,239 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { Section } from "@/components/primitives";
 import { JsonLd, breadcrumb } from "@/components/JsonLd";
+import "./start.css";
 
 const APP = "https://app.e-biz.co.ke";
 const SIGNUP = `${APP}/signup`;
+const AFFILIATE_SIGNUP = `${APP}/signup?next=/affiliate`;
 const FEE = "3%";
 
 export const metadata: Metadata = {
-  title: "Start your online shop — no monthly fee",
+  title: "Start your online shop — affiliates promote it, no monthly fee",
   description:
-    "Open an online shop on E-biz in under a minute: your own address, a designed storefront, M-Pesa and card payments with no gateway to set up, and payouts to your M-Pesa. No monthly fee, just 3% per online payment.",
+    "Open an online shop on E-biz in under a minute: your own address, a designed storefront, M-Pesa and card payments with nothing to set up, and affiliates across the E-biz network who promote your shop for a commission. No monthly fee, 3% per online payment.",
   alternates: { canonical: "https://e-biz.co.ke/start" },
   openGraph: {
     title: "Start your online shop on E-biz",
-    description: "Your shop online in under a minute. No monthly fee, 3% per online payment, paid out to your M-Pesa.",
+    description: "Your shop online in a minute, promoted by affiliates, paid out to your M-Pesa. No monthly fee.",
     url: "https://e-biz.co.ke/start",
   },
 };
 
-const STEPS = [
-  { n: "1", title: "Create your account", body: "An email and a password. We send a link to confirm the email is yours; that's the only check." },
-  { n: "2", title: "Name your shop", body: "Type your shop's name and it becomes your address, like amina.e-biz.co.ke. It's live the moment you press Create." },
-  { n: "3", title: "Pick a look", body: "Start from a ready-made design, change the colours, fonts and sections, preview it privately, then publish." },
-  { n: "4", title: "Add products and share", body: "Add products with photos, prices and stock, tell us where to pay you, and share your link. Customers can pay straight away." },
-];
-
-const FEATURES: Array<{ title: string; body: string; tint: string; soon?: boolean }> = [
-  { title: "A storefront on your own address", body: "Every shop gets its own address on e-biz.co.ke, served over HTTPS, with fast pages built on the server so they load quickly on any phone.", tint: "var(--accent)" },
-  { title: "Designs you can make your own", body: "Two starter designs to begin with, thirteen kinds of section (hero, product rails, category grids, banners, FAQs, testimonials, store locator, countdown and more), eleven typefaces, your colours. Change anything, preview it, publish it, roll back if you change your mind.", tint: "var(--violet)" },
-  { title: "Found on Google", body: "Each shop gets its own sitemap, search-engine rules, product and business structured data, clean addresses and page titles. Your shop is hidden from search until it has products, so nobody finds an empty page.", tint: "var(--blue)" },
-  { title: "The full E-biz back office", body: "Products and variants, categories, stock, orders, customers, coupons, delivery zones and fees, emails, and an activity log. The same admin our managed stores use, on its own address for your shop.", tint: "var(--teal)" },
-  { title: "Your team, with the right access", body: "Invite staff by email. Start them as Manager or Staff and each person signs in with their own account, so you always know who changed what.", tint: "var(--green)" },
-  { title: "Payments with nothing to set up", body: "Customers pay by M-Pesa or card through E-biz. You don't open a payment-gateway account, wait for approval or paste any keys.", tint: "var(--pink)" },
-  { title: "Your own domain", body: "Point your existing domain (yourshop.com) at your E-biz shop, with the security certificate handled for you.", tint: "var(--accent)", soon: true },
-  { title: "AI that edits your design", body: "Describe the change you want (“make it feel like a bakery”) and see it in a preview before anything goes live.", tint: "var(--violet)", soon: true },
-];
-
-const MONEY = [
-  { k: "No monthly fee", v: "Open your shop and keep it open without paying anything until you sell." },
-  { k: `${FEE} per online payment`, v: "Taken from each M-Pesa or card payment. It covers payment processing too; there is no second fee from a gateway." },
-  { k: "Paid to your M-Pesa", v: "Your share goes to the M-Pesa number or till you give us. Each sale waits 24 hours before it can be paid out, in case a payment is reversed." },
-  { k: "See every shilling", v: "Settings → Payments shows each payment, the fee, what you get, what's waiting and every payout." },
-];
+const P = (name: string) => `/products/${name}.jpg`;
+const PEOPLE = ["/people/person-4.png", "/people/person-5.png", "/people/person-6.png", "/people/person-7.png"];
 
 const FAQS: Array<{ q: string; a: string }> = [
   { q: "What does it cost?", a: `Nothing a month. When a customer pays online, E-biz keeps ${FEE} of the payment and the rest is yours. That ${FEE} includes card and M-Pesa processing.` },
+  { q: "How do affiliates find my shop?", a: "Switch on affiliates in your shop and set your commission. Your shop then appears in the E-biz affiliate network, where anyone with an E-biz affiliate account can browse the shops, join your programme, get their own link and code, and start sharing it." },
+  { q: "What do affiliates cost me?", a: "Only the commission you choose, and only on orders that come through an affiliate's link or code and are paid. No sale, no commission. You can also give customers who use an affiliate's code a discount, if you want to." },
+  { q: "Can I control who promotes my shop?", a: "Yes. You can approve every affiliate yourself before their link works, set one commission for everyone or a special rate for your best people, and remove anyone at any time." },
+  { q: "Is the affiliate network on every shop today?", a: "It's rolling out now. Managed E-biz shops are joining first, and self-serve shops get the switch in their Marketing settings next. Your shop keeps working as normal in the meantime." },
   { q: "How and when do I get paid?", a: "To the M-Pesa number or till you save in Settings → Payments. A sale can be paid out 24 hours after it's made, and we send payouts once at least KES 100 is ready. If you change your payout number, nothing goes to the new number for 24 hours, so a stolen login can't redirect your money." },
   { q: "Do I need a payment-gateway account?", a: "No. Payments are taken on E-biz's account and your share is paid to you. You never handle gateway keys." },
   { q: "Can customers pay cash on delivery?", a: "Not on self-serve shops yet. Online payment by M-Pesa or card is what's available today." },
   { q: "Can I use my own domain?", a: "It's coming soon. Your shop works on its e-biz.co.ke address from day one, and you'll be able to point your own domain at it without moving anything." },
   { q: "Who can see my shop's data?", a: "You and the team members you invite. Every shop's data is kept in its own separate space in our database, so one shop can never read another's." },
-  { q: "Can I change the design myself?", a: "Yes. Colours, fonts, buttons, header and footer styles, and the sections on your home page, with a private preview link before you publish. Earlier versions are kept so you can go back." },
   { q: "I run a bigger business. Is this right for me?", a: "Self-serve is for getting online fast. If you need several branches, your own server, ERP or POS integrations, or a fully custom storefront, our managed E-biz plans are built for that." },
-  { q: "Can I earn by recommending E-biz shops?", a: "Yes. With an E-biz account you can join the affiliate programmes of E-biz shops, share your links, and see all your earnings in one place." },
 ];
 
-const card: React.CSSProperties = { padding: 26, borderRadius: 20, border: "1px solid var(--line-soft)", background: "var(--bg)" };
-
-function ShopPicture() {
-  const tiles = ["var(--violet)", "var(--blue)", "var(--teal)", "var(--green)", "var(--pink)", "var(--accent)"];
+/* ---------- Hero art ---------- */
+function HeroArt() {
+  const items: Array<[string, string, string]> = [
+    ["sneaker", "Runner Lite", "KES 4,200"],
+    ["watch", "Classic Watch", "KES 6,900"],
+    ["bag", "Tote Bag", "KES 2,450"],
+    ["skincare", "Glow Serum", "KES 1,800"],
+    ["headphones", "Studio Buds", "KES 3,450"],
+    ["plant", "Desk Plant", "KES 950"],
+  ];
   return (
-    <div aria-hidden style={{ position: "relative", maxWidth: 480, width: "100%", margin: "0 auto" }}>
-      <div style={{ borderRadius: 22, background: "var(--bg)", border: "1px solid var(--line-soft)", boxShadow: "0 40px 90px -40px rgba(0,0,0,.45)", overflow: "hidden" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "12px 16px", borderBottom: "1px solid var(--line-softer)" }}>
-          <span style={{ width: 9, height: 9, borderRadius: 9, background: "var(--accent)" }} />
-          <span style={{ width: 9, height: 9, borderRadius: 9, background: "var(--line-soft)" }} />
-          <span style={{ width: 9, height: 9, borderRadius: 9, background: "var(--line-soft)" }} />
-          <span className="mono" style={{ marginLeft: 10, flex: 1, fontSize: 12, padding: "5px 12px", borderRadius: 99, background: "var(--accent-soft)", color: "var(--accent-ink)" }}>
-            amina.e-biz.co.ke
-          </span>
+    <div className="st-art" aria-hidden>
+      <div className="st-browser">
+        <div className="st-bar">
+          <span className="d" /><span className="d" /><span className="d" />
+          <span className="st-url">https://<b>amina</b>.e-biz.co.ke</span>
         </div>
-        <div style={{ padding: 16 }}>
-          <div style={{ borderRadius: 14, padding: "18px 20px", background: "var(--accent)", color: "#15110F" }}>
-            <div className="mono" style={{ fontSize: 10, letterSpacing: ".12em", textTransform: "uppercase", opacity: 0.7 }}>New this week</div>
-            <div style={{ fontFamily: "var(--display)", fontWeight: 700, fontSize: 24, letterSpacing: "-.02em", marginTop: 4 }}>Fresh from the kitchen</div>
+        <div className="st-store">
+          <div className="st-banner">
+            <Image src={P("shirt2")} alt="" fill sizes="480px" priority />
+            <div>
+              <small>New this week</small>
+              <strong>The weekend edit</strong>
+            </div>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, marginTop: 12 }}>
-            {tiles.map((c, i) => (
-              <div key={i}>
-                <div style={{ aspectRatio: "1", borderRadius: 12, background: `color-mix(in oklab, ${c} 16%, transparent)`, display: "grid", placeItems: "center" }}>
-                  <span style={{ width: "46%", height: "46%", borderRadius: i % 2 ? 10 : 99, background: c }} />
-                </div>
-                <div style={{ height: 6, width: "80%", borderRadius: 6, background: "var(--line-soft)", marginTop: 8 }} />
-                <div style={{ height: 6, width: "40%", borderRadius: 6, background: c, opacity: 0.6, marginTop: 5 }} />
+          <div className="st-grid3">
+            {items.map(([img, name, price]) => (
+              <div className="st-prod" key={img}>
+                <Image src={P(img)} alt="" width={160} height={160} />
+                <p>{name}</p>
+                <b>{price}</b>
               </div>
             ))}
           </div>
         </div>
       </div>
-      <div style={{ position: "absolute", right: -14, bottom: -20, display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderRadius: 16, background: "var(--ink)", color: "var(--bg)", boxShadow: "0 20px 50px -20px rgba(0,0,0,.5)" }}>
-        <span style={{ width: 34, height: 34, borderRadius: 99, background: "var(--good)", display: "grid", placeItems: "center", color: "#fff", fontWeight: 700 }}>✓</span>
-        <div>
-          <div style={{ fontWeight: 600, fontSize: 14 }}>KES 3,450 paid</div>
-          <div style={{ fontSize: 12, opacity: 0.7 }}>KES 3,346.50 to your M-Pesa</div>
+
+      <div className="st-phone">
+        <div className="st-screen">
+          <div className="notch" />
+          <h4>Checkout</h4>
+          <div className="amt">KES 3,450</div>
+          <div className="st-pay">
+            <div className="on"><i style={{ background: "oklch(0.58 0.12 150)" }}>M</i>M-Pesa</div>
+            <div><i style={{ background: "#1A1F71" }}>V</i>Card</div>
+          </div>
+          <div className="st-paybtn">Pay now</div>
         </div>
+      </div>
+
+      <div className="st-toast st-t1">
+        <span className="ic" style={{ background: "var(--accent)" }}>🛍</span>
+        <div>New order #1042<small>Studio Buds · KES 3,450</small></div>
+      </div>
+      <div className="st-toast st-t3">
+        <Image src={PEOPLE[1]} alt="" width={34} height={34} />
+        <div>Wanjiku shared your shop<small>1 sale from her TikTok link</small></div>
+      </div>
+      <div className="st-toast st-t2">
+        <span className="ic" style={{ background: "oklch(0.58 0.12 150)" }}>✓</span>
+        <div>KES 3,346.50 to your M-Pesa<small>After the {FEE} fee</small></div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Affiliate network orbit ---------- */
+const NODES: Array<{ img?: string; initials?: string; color?: string; where: string }> = [
+  { img: PEOPLE[0], where: "WhatsApp" },
+  { initials: "JK", color: "oklch(0.55 0.17 285)", where: "TikTok" },
+  { img: PEOPLE[1], where: "Instagram" },
+  { initials: "MO", color: "oklch(0.56 0.13 245)", where: "Facebook" },
+  { img: PEOPLE[2], where: "YouTube" },
+  { initials: "AW", color: "oklch(0.60 0.09 195)", where: "Blog" },
+  { img: PEOPLE[3], where: "Telegram" },
+  { initials: "BN", color: "oklch(0.62 0.17 352)", where: "X" },
+];
+
+function NetworkOrbit() {
+  const R = 41;
+  const pts = NODES.map((_, i) => {
+    const a = (i / NODES.length) * Math.PI * 2 - Math.PI / 2;
+    return { x: +(50 + R * Math.cos(a)).toFixed(2), y: +(50 + R * Math.sin(a)).toFixed(2) };
+  });
+  return (
+    <div className="st-orbit" aria-hidden>
+      <svg className="lines" viewBox="0 0 100 100">
+        <circle className="ring" cx="50" cy="50" r={R} vectorEffect="non-scaling-stroke" />
+        <circle className="ring" cx="50" cy="50" r={R * 0.62} vectorEffect="non-scaling-stroke" />
+        {pts.map((p, i) => (
+          <g key={i}>
+            <line className="link" x1={p.x} y1={p.y} x2="50" y2="50" vectorEffect="non-scaling-stroke" />
+            <circle className="flow" r="0.9">
+              <animateMotion dur={`${2.6 + (i % 3) * 0.5}s`} begin={`${i * 0.35}s`} repeatCount="indefinite" path={`M${p.x},${p.y} L50,50`} />
+            </circle>
+          </g>
+        ))}
+      </svg>
+      <div className="st-core">
+        <Image src={P("sneaker")} alt="" width={220} height={176} />
+        <div>
+          <b>Your shop</b>
+          <small>8 affiliates sharing</small>
+        </div>
+      </div>
+      {NODES.map((n, i) => (
+        <div key={i} className="st-node" style={{ left: `${pts[i].x}%`, top: `${pts[i].y}%` }}>
+          <span className="av" style={{ background: n.color }}>
+            {n.img ? <Image src={n.img} alt="" width={58} height={58} /> : n.initials}
+          </span>
+          <span className="where">{n.where}</span>
+        </div>
+      ))}
+      <div className="st-bubble" style={{ left: "-4%", top: "31%" }}>
+        These sneakers are 🔥 and they deliver same day 👉 <u>amina.e-biz.co.ke/?ref=WANJIKU</u>
+      </div>
+      <div className="st-sale" style={{ right: "-3%", bottom: "16%" }}>
+        <i>+</i>
+        <div>
+          <b>Sale via Kevin&apos;s link</b>
+          <small>KES 4,200 · commission KES 420</small>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Affiliate's dashboard mock ---------- */
+function AffiliateDash() {
+  const rows: Array<[string, string, string, string]> = [
+    ["skincare", "Glow Beauty", "12 sales this month", "KES 6,480"],
+    ["sneaker", "Amina Kicks", "7 sales this month", "KES 4,940"],
+    ["meal", "Mama's Kitchen", "21 sales this month", "KES 3,150"],
+  ];
+  const bars = [30, 44, 38, 58, 52, 70, 64, 82, 76, 92, 86, 100];
+  return (
+    <div className="st-dash" aria-hidden>
+      <div className="st-dash-head">
+        <b style={{ fontFamily: "var(--display)" }}>My affiliate earnings</b>
+        <span className="tag mono" style={{ fontSize: 11 }}>3 shops</span>
+      </div>
+      <div className="st-dash-total">
+        <div><small>Earned</small><b>KES 14,570</b></div>
+        <div><small>Ready to withdraw</small><b>KES 8,200</b></div>
+        <div><small>Clicks</small><b>2,318</b></div>
+      </div>
+      <div className="st-spark">{bars.map((h, i) => <span key={i} style={{ height: `${h}%` }} />)}</div>
+      {rows.map(([img, shop, sub, amt]) => (
+        <div className="st-dash-row" key={shop}>
+          <Image src={P(img)} alt="" width={40} height={40} />
+          <div><b>{shop}</b><small>{sub}</small></div>
+          <b>{amt}</b>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ---------- Theme previews ---------- */
+function ThemeCard({ name, dark, hero, title, prods, accent }: { name: string; dark?: boolean; hero: string; title: string; prods: string[]; accent: string }) {
+  const bg = dark ? "#121110" : "#FBFAF6";
+  const fg = dark ? "#FAFAF7" : "#0E0E0C";
+  return (
+    <div>
+      <div className="st-theme" style={{ background: bg, color: fg }} aria-hidden>
+        <div className="top">
+          <span>{dark ? "SOUNDLAB" : "Mtaa Market"}</span>
+          <span style={{ display: "flex", gap: 14, fontSize: 12, fontWeight: 500, opacity: 0.7 }}>
+            <span>Shop</span><span>Deals</span><span>Cart (2)</span>
+          </span>
+        </div>
+        <div className="hero">
+          <Image src={P(hero)} alt="" fill sizes="600px" />
+          <div>{title}</div>
+        </div>
+        <div className="row">
+          {prods.map((p) => (
+            <div key={p}>
+              <Image src={P(p)} alt="" width={140} height={140} />
+              <span style={{ background: accent }} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="st-theme-meta">
+        <div>
+          <b style={{ fontSize: 18 }}>{name}</b>
+          <p>{dark ? "Dark and bold, for tech, audio and fashion." : "Bright and roomy, for big catalogues and everyday goods."}</p>
+        </div>
+        <span style={{ display: "flex", gap: 6 }}>
+          {[accent, fg, bg].map((c, i) => (
+            <span key={i} style={{ width: 22, height: 22, borderRadius: 99, background: c, border: "1px solid var(--line-soft)" }} />
+          ))}
+        </span>
       </div>
     </div>
   );
@@ -114,208 +252,330 @@ export default function StartPage() {
       />
       <Nav />
       <main>
-        <Section id="start-top" ariaLabel="Start your online shop">
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 56, alignItems: "center" }}>
-            <div>
-              <span className="eyebrow">Self-serve shops</span>
-              <h1 style={{ fontFamily: "var(--display)", fontWeight: 600, fontSize: "clamp(38px, 5vw, 66px)", lineHeight: 1.02, letterSpacing: "-0.03em", margin: "16px 0 0", textWrap: "balance" }}>
-                Your shop, <span style={{ color: "var(--accent-ink)" }}>online in a minute.</span>
-              </h1>
-              <p className="section-lede" style={{ marginTop: 20 }}>
-                Pick a name and you get a live shop on its own address. Choose a design, add your products and share
-                the link. Customers pay by M-Pesa or card, and your money goes to your M-Pesa.
-              </p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 30 }}>
-                <a href={SIGNUP} className="btn btn-primary" style={{ fontSize: 16, padding: "14px 26px" }}>
-                  Create your shop <span className="arrow">→</span>
-                </a>
-                <a href="#how" className="btn btn-ghost" style={{ fontSize: 16, padding: "14px 26px" }}>
-                  How it works
-                </a>
+        {/* HERO */}
+        <section className="st-hero" aria-label="Start your online shop">
+          <div className="container">
+            <div className="st-hero-grid">
+              <div>
+                <span className="eyebrow">Self-serve shops · E-biz</span>
+                <h1 className="st-h1">
+                  Open your shop in a minute. <span className="hl">Let affiliates</span> <span className="ul">sell it for you.</span>
+                </h1>
+                <p className="section-lede" style={{ fontSize: 19 }}>
+                  A live shop on its own address, a design you can make your own, and M-Pesa and card payments with
+                  nothing to set up. Switch on affiliates and people across the E-biz network share your shop with
+                  their followers, and you only pay them when they bring a sale.
+                </p>
+                <div className="st-chips">
+                  <span className="st-chip" style={{ ["--c" as string]: "var(--green)" }}><i />No monthly fee</span>
+                  <span className="st-chip" style={{ ["--c" as string]: "var(--accent)" }}><i />{FEE} per online payment</span>
+                  <span className="st-chip" style={{ ["--c" as string]: "var(--violet)" }}><i />Paid to your M-Pesa</span>
+                </div>
+                <div className="st-cta">
+                  <a href={SIGNUP} className="btn btn-accent">Create your shop <span className="arrow">→</span></a>
+                  <a href="#affiliates" className="btn btn-ghost">See how affiliates work</a>
+                </div>
               </div>
-              <p style={{ color: "var(--ink-3)", fontSize: 14, marginTop: 16 }}>
-                No monthly fee · {FEE} per online payment · No card needed to start
-              </p>
+              <HeroArt />
             </div>
-            <ShopPicture />
+          </div>
+        </section>
+
+        {/* NUMBERS */}
+        <Section id="numbers" ariaLabel="At a glance" style={{ paddingTop: 0 }}>
+          <div className="st-strip">
+            <div><b>~60s</b><span>from sign-up to a live shop</span></div>
+            <div><b>KES 0</b><span>a month, until you sell</span></div>
+            <div><b>{FEE}</b><span>per online payment, processing included</span></div>
+            <div><b>1 link</b><span>per affiliate, tracked to the sale</span></div>
           </div>
         </Section>
 
+        {/* WHO */}
+        <Section id="who" ariaLabel="Who it's for">
+          <span className="eyebrow">Made for</span>
+          <h2 className="section-title">Whatever you sell, <em>sell it here.</em></h2>
+          <div className="st-who">
+            {[
+              ["shirt", "Fashion"],
+              ["skincare", "Beauty"],
+              ["meal", "Food"],
+              ["headphones", "Electronics"],
+              ["chair", "Home"],
+              ["produce", "Fresh produce"],
+            ].map(([img, label]) => (
+              <figure key={img}>
+                <Image src={P(img)} alt={label} width={220} height={220} />
+                <figcaption>{label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </Section>
+
+        {/* HOW */}
         <Section id="how" ariaLabel="How it works" style={{ background: "var(--bg-2)" }}>
           <span className="eyebrow">How it works</span>
-          <h2 className="section-title" style={{ marginBottom: 44 }}>
-            Four steps. <em>No developer.</em>
-          </h2>
-          <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 22 }}>
-            {STEPS.map((s) => (
-              <li key={s.n} style={card}>
-                <span aria-hidden style={{ display: "grid", placeItems: "center", width: 40, height: 40, borderRadius: 12, background: "var(--accent)", color: "#15110F", fontFamily: "var(--display)", fontWeight: 700, fontSize: 18 }}>
-                  {s.n}
-                </span>
-                <h3 style={{ fontSize: 18, margin: "16px 0 8px", letterSpacing: "-0.01em" }}>{s.title}</h3>
-                <p style={{ color: "var(--ink-2)", fontSize: 15, lineHeight: 1.65, margin: 0 }}>{s.body}</p>
-              </li>
-            ))}
+          <h2 className="section-title">Four steps. <em>No developer.</em></h2>
+          <ol className="st-steps" style={{ listStyle: "none", padding: 0 }}>
+            <li className="st-step">
+              <div className="viz" aria-hidden>
+                <div style={{ width: "100%", display: "grid", justifyItems: "center" }}>
+                  <div className="st-field"><label>Email</label>amina@mail.com</div>
+                  <div className="st-field"><label>Password</label>••••••••••</div>
+                </div>
+              </div>
+              <div className="txt"><span className="n">1</span><h3>Create your account</h3><p>An email and a password. We confirm the email is yours and that&apos;s the only check.</p></div>
+            </li>
+            <li className="st-step">
+              <div className="viz" aria-hidden>
+                <div className="st-field" style={{ width: "84%" }}>
+                  <label>Your address</label>
+                  <span className="st-type">amina</span><span style={{ fontFamily: "var(--mono)", color: "var(--ink-3)" }}>.e-biz.co.ke</span>
+                </div>
+              </div>
+              <div className="txt"><span className="n">2</span><h3>Name your shop</h3><p>Your shop&apos;s name becomes its address. It&apos;s live the moment you press Create.</p></div>
+            </li>
+            <li className="st-step">
+              <div className="viz" aria-hidden>
+                <div className="st-swatches">
+                  <span style={{ background: "var(--accent)" }} className="sel" />
+                  <span style={{ background: "var(--violet)" }} />
+                  <span style={{ background: "var(--teal)" }} />
+                  <span style={{ background: "#121110" }} />
+                </div>
+              </div>
+              <div className="txt"><span className="n">3</span><h3>Pick a look</h3><p>Start from a design, change colours, fonts and sections, preview privately, then publish.</p></div>
+            </li>
+            <li className="st-step">
+              <div className="viz" aria-hidden>
+                <div className="st-share">
+                  <span style={{ background: "#25D366" }}>WA</span>
+                  <span style={{ background: "#111" }}>TT</span>
+                  <span style={{ background: "linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)" }}>IG</span>
+                  <span style={{ background: "#1877F2" }}>FB</span>
+                </div>
+              </div>
+              <div className="txt"><span className="n">4</span><h3>Add products, share</h3><p>Add photos, prices and stock, tell us where to pay you, share your link, and let affiliates share it too.</p></div>
+            </li>
           </ol>
         </Section>
 
-        <Section id="features" ariaLabel="What you get">
-          <span className="eyebrow">What you get</span>
-          <h2 className="section-title" style={{ marginBottom: 44 }}>
-            Everything a shop needs, <em>from the first day.</em>
-          </h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 22 }}>
-            {FEATURES.map((f) => (
-              <div key={f.title} style={card}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-                  <span aria-hidden style={{ width: 40, height: 40, borderRadius: 12, background: `color-mix(in oklab, ${f.tint} 18%, transparent)`, display: "grid", placeItems: "center" }}>
-                    <span style={{ width: 14, height: 14, borderRadius: 99, background: f.tint }} />
-                  </span>
-                  {f.soon && <span className="tag mono" style={{ fontSize: 11 }}>Coming soon</span>}
-                </div>
-                <h3 style={{ fontSize: 18, margin: "16px 0 10px", letterSpacing: "-0.01em" }}>{f.title}</h3>
-                <p style={{ color: "var(--ink-2)", fontSize: 15, lineHeight: 1.65, margin: 0 }}>{f.body}</p>
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="pricing" ariaLabel="Pricing and payouts" style={{ background: "var(--bg-2)" }}>
-          <span className="eyebrow">Pricing</span>
-          <h2 className="section-title">
-            You pay when you sell. <em>Not before.</em>
-          </h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 28, marginTop: 44, alignItems: "start" }}>
-            <div style={{ ...card, padding: 32 }}>
-              <div className="mono" style={{ fontSize: 12, color: "var(--ink-3)", letterSpacing: ".1em", textTransform: "uppercase" }}>Self-serve shop</div>
-              <div style={{ fontFamily: "var(--display)", fontSize: 64, fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1, marginTop: 14 }}>{FEE}</div>
-              <div style={{ color: "var(--ink-2)", marginTop: 6 }}>of each online payment. No monthly fee.</div>
-              <div style={{ marginTop: 24, padding: 18, borderRadius: 14, background: "var(--accent-soft)" }}>
-                <div style={{ fontSize: 13, color: "var(--ink-2)" }}>A customer pays</div>
-                <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 600, marginTop: 4 }}><span>Order</span><span>KES 1,000</span></div>
-                <div style={{ display: "flex", justifyContent: "space-between", color: "var(--ink-2)", fontSize: 14, marginTop: 6 }}><span>E-biz fee ({FEE})</span><span>− KES 30</span></div>
-                <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, marginTop: 10, paddingTop: 10, borderTop: "1px solid var(--line-soft)" }}><span>To your M-Pesa</span><span>KES 970</span></div>
-              </div>
-              <a href={SIGNUP} className="btn btn-primary" style={{ marginTop: 24, width: "100%", justifyContent: "center" }}>
-                Create your shop <span className="arrow">→</span>
-              </a>
-            </div>
-            <dl style={{ margin: 0, display: "grid", gap: 18 }}>
-              {MONEY.map((m) => (
-                <div key={m.k} style={{ display: "flex", gap: 14 }}>
-                  <span aria-hidden style={{ flexShrink: 0, width: 26, height: 26, borderRadius: 99, background: "var(--good)", color: "#fff", display: "grid", placeItems: "center", fontSize: 13, fontWeight: 700, marginTop: 2 }}>✓</span>
-                  <div>
-                    <dt style={{ fontWeight: 600, fontSize: 17 }}>{m.k}</dt>
-                    <dd style={{ margin: "4px 0 0", color: "var(--ink-2)", lineHeight: 1.6 }}>{m.v}</dd>
+        {/* AFFILIATE NETWORK */}
+        <section id="affiliates" className="st-net" aria-label="The E-biz affiliate network">
+          <div className="container">
+            <div className="st-net-grid">
+              <div>
+                <span className="st-new">New · the E-biz affiliate network</span>
+                <h2 className="section-title">Your shop, <em>shared by many.</em></h2>
+                <p className="section-lede">
+                  Switch on affiliates and your shop joins the E-biz affiliate network. Creators, resellers and fans
+                  with an E-biz affiliate account browse every shop in the network, join the ones they like and share
+                  their own link on WhatsApp, TikTok, Instagram and in their groups. Every order they bring is tracked
+                  back to them.
+                </p>
+                <div className="st-benefits">
+                  <div className="st-benefit">
+                    <span className="ic" style={{ background: "oklch(0.58 0.12 150 / .22)" }}>💸</span>
+                    <div><h3>Pay only for sales</h3><p>No ads to buy and no fee to list. You pay the commission you chose, only on paid orders that came through an affiliate.</p></div>
+                  </div>
+                  <div className="st-benefit">
+                    <span className="ic" style={{ background: "oklch(0.72 0.15 38 / .22)" }}>🎯</span>
+                    <div><h3>You set the rules</h3><p>Pick the commission, approve affiliates yourself, give your best people a special rate, and offer their followers a discount code.</p></div>
+                  </div>
+                  <div className="st-benefit">
+                    <span className="ic" style={{ background: "oklch(0.72 0.16 285 / .22)" }}>🔗</span>
+                    <div><h3>Reach people you never could</h3><p>Every affiliate brings their own audience. One account lets them promote many shops, so they come looking for good ones like yours.</p></div>
                   </div>
                 </div>
-              ))}
-            </dl>
+              </div>
+              <NetworkOrbit />
+            </div>
+
+            <div className="st-flow">
+              <div><b>1</b><h4>Switch on affiliates</h4><p>Set your commission and how you pay affiliates. That puts your shop in the network.</p></div>
+              <div><b>2</b><h4>Affiliates join you</h4><p>They browse the shops, see your commission and products, and join yours in one tap.</p></div>
+              <div><b>3</b><h4>They share their link</h4><p>Each affiliate gets a personal link and code for your shop to post anywhere.</p></div>
+              <div><b>4</b><h4>Sales come in</h4><p>Orders are tracked to the affiliate. Commission is earned only once the order is paid.</p></div>
+            </div>
+          </div>
+        </section>
+
+        {/* EARN AS AFFILIATE */}
+        <Section id="earn" ariaLabel="Earn as an affiliate">
+          <div className="st-money" style={{ marginTop: 0 }}>
+            <div>
+              <span className="eyebrow" style={{ ["--eyebrow-color" as string]: "var(--violet)" }}>Not selling? Earn anyway.</span>
+              <h2 className="section-title">Promote any shop. <em>One dashboard.</em></h2>
+              <p className="section-lede">
+                With one free E-biz account you see every shop in the E-biz affiliate network, join whichever you
+                want, get a link for each, and follow your clicks, sales and earnings from all of them in one place.
+                Each shop pays you for the sales you bring it.
+              </p>
+              <div className="st-cta">
+                <a href={AFFILIATE_SIGNUP} className="btn btn-primary">Become an affiliate <span className="arrow">→</span></a>
+              </div>
+            </div>
+            <AffiliateDash />
           </div>
         </Section>
 
-        <Section id="trust" ariaLabel="Safety">
-          <span className="eyebrow">Built to be trusted</span>
-          <h2 className="section-title" style={{ marginBottom: 44 }}>
-            Your shop and your money, <em>kept safe.</em>
-          </h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 22 }}>
-            {[
-              ["Every shop kept apart", "Each shop's products, orders and customers live in their own separate space in our database. One shop can never see another's."],
-              ["Real people only", "Sign-up checks you're human and confirms your email before a shop can be created."],
-              ["Payments checked twice", "A sale only counts once we've confirmed it with the payment provider, for the right shop and the right amount."],
-              ["Payout number protection", "Change where you're paid and nothing goes to the new number for 24 hours, so a stolen password can't redirect your money."],
-            ].map(([t, b]) => (
-              <div key={t} style={card}>
-                <h3 style={{ fontSize: 17, margin: "0 0 8px" }}>{t}</h3>
-                <p style={{ color: "var(--ink-2)", fontSize: 15, lineHeight: 1.65, margin: 0 }}>{b}</p>
-              </div>
+        {/* DESIGNS */}
+        <Section id="designs" ariaLabel="Designs" style={{ background: "var(--bg-2)" }}>
+          <span className="eyebrow">Designs</span>
+          <h2 className="section-title">Looks designed. <em>Feels like yours.</em></h2>
+          <p className="section-lede">Start from a ready-made design, then make it yours: colours, fonts, buttons, header, footer and every section on your home page. Preview privately, publish when you&apos;re happy, roll back any time.</p>
+          <div className="st-themes">
+            <ThemeCard name="Market" hero="produce2" title="Fresh every morning" prods={["produce", "mug", "box", "plant"]} accent="oklch(0.62 0.16 35)" />
+            <ThemeCard name="Nova" dark hero="headphones" title="Hear everything" prods={["camera", "watch2", "sunglasses", "backpack"]} accent="oklch(0.72 0.16 285)" />
+          </div>
+          <div className="st-pills">
+            {["Hero banners", "Product rails", "Category grids", "Promo banners", "Brand strip", "Testimonials", "FAQs", "Rich text", "Image + text", "Newsletter", "Store locator", "Countdown deals", "Blog list"].map((s) => (
+              <span key={s} className="tag">{s}</span>
             ))}
           </div>
         </Section>
 
-        <Section id="compare" ariaLabel="Self-serve or managed" style={{ background: "var(--bg-2)" }}>
-          <span className="eyebrow">Self-serve or managed</span>
-          <h2 className="section-title" style={{ marginBottom: 36 }}>
-            Start small. <em>Grow into more.</em>
-          </h2>
-          <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 560, fontSize: 15 }}>
-              <thead>
-                <tr style={{ textAlign: "left", color: "var(--ink-3)" }}>
-                  <th style={{ padding: "12px 10px", fontWeight: 500 }} />
-                  <th style={{ padding: "12px 10px", fontWeight: 600, color: "var(--ink)" }}>Self-serve shop</th>
-                  <th style={{ padding: "12px 10px", fontWeight: 600, color: "var(--ink)" }}>Managed E-biz</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ["Set up", "You, in a minute", "Our team, with you"],
-                  ["Cost", `No monthly fee, ${FEE} per online payment`, "A monthly plan"],
-                  ["Payments", "Through E-biz, paid to your M-Pesa", "Your own gateways (M-Pesa, Paystack, Pesapal, cash on delivery and more)"],
-                  ["Storefront", "Designs you customise", "A fully custom storefront"],
-                  ["Branches, POS, ERP, WhatsApp shop", "Not yet", "Yes"],
-                  ["Hosting", "Shared, run by us", "Your own server"],
-                ].map(([k, a, b]) => (
-                  <tr key={k} style={{ borderTop: "1px solid var(--line-soft)" }}>
-                    <td style={{ padding: "14px 10px", color: "var(--ink-3)" }}>{k}</td>
-                    <td style={{ padding: "14px 10px" }}>{a}</td>
-                    <td style={{ padding: "14px 10px" }}>{b}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        {/* FEATURES BENTO */}
+        <Section id="features" ariaLabel="What you get">
+          <span className="eyebrow">What you get</span>
+          <h2 className="section-title">Everything a shop needs, <em>from day one.</em></h2>
+          <div className="st-bento">
+            <div className="st-tile w4">
+              <span className="ic" style={{ background: "var(--blue-soft)" }}>🔎</span>
+              <h3>Found on Google</h3>
+              <p>Every shop gets its own sitemap, product and business details search engines understand, clean addresses and page titles. It stays hidden from search until it has products.</p>
+              <div className="st-serp" aria-hidden>
+                <div className="u">amina.e-biz.co.ke › sneakers › runner-lite</div>
+                <div className="t">Runner Lite Sneakers | Amina Kicks</div>
+                <div className="s"><span className="st-stars">★★★★★</span> 4.8 · KES 4,200 · In stock · Same-day delivery in Nairobi</div>
+              </div>
+            </div>
+            <div className="st-tile w2">
+              <span className="ic" style={{ background: "var(--pink-soft)" }}>📱</span>
+              <h3>Payments, nothing to set up</h3>
+              <p>M-Pesa and card through E-biz. No gateway account, no approval wait, no keys.</p>
+            </div>
+            <div className="st-tile w2">
+              <span className="ic" style={{ background: "var(--teal-soft)" }}>📦</span>
+              <h3>The full back office</h3>
+              <p>Products and variants, stock, orders, customers, coupons, delivery zones and fees, emails.</p>
+            </div>
+            <div className="st-tile w2">
+              <span className="ic" style={{ background: "var(--green-soft)" }}>👥</span>
+              <h3>Your team, the right access</h3>
+              <p>Invite staff as Manager or Staff. Everyone signs in as themselves, so you know who changed what.</p>
+            </div>
+            <div className="st-tile w2">
+              <span className="ic" style={{ background: "var(--accent-soft)" }}>⚡</span>
+              <h3>Fast on any phone</h3>
+              <p>Pages are built on the server and served over HTTPS, so they open quickly even on a slow connection.</p>
+            </div>
+            <div className="st-tile w3">
+              <span className="soon tag mono" style={{ fontSize: 11 }}>Coming soon</span>
+              <span className="ic" style={{ background: "var(--accent-soft)" }}>🌐</span>
+              <h3>Your own domain</h3>
+              <p>Point yourshop.com at your E-biz shop, with the security certificate handled for you.</p>
+            </div>
+            <div className="st-tile w3">
+              <span className="soon tag mono" style={{ fontSize: 11 }}>Coming soon</span>
+              <span className="ic" style={{ background: "var(--violet-soft)" }}>✨</span>
+              <h3>AI that edits your design</h3>
+              <p>Describe the change (“make it feel like a bakery”) and see it in a preview before anything goes live.</p>
+            </div>
           </div>
-          <p style={{ color: "var(--ink-2)", marginTop: 20 }}>
-            Need the managed setup? <a href="/get-started" style={{ color: "var(--accent-ink)" }}>Tell us about your business</a>.
+        </Section>
+
+        {/* MONEY */}
+        <Section id="pricing" ariaLabel="Pricing and payouts" style={{ background: "var(--bg-2)" }}>
+          <span className="eyebrow" style={{ ["--eyebrow-color" as string]: "var(--green)" }}>Pricing</span>
+          <h2 className="section-title">You pay when you sell. <em>Not before.</em></h2>
+          <div className="st-money">
+            <div className="st-receipt">
+              <div className="mono" style={{ fontSize: 12, color: "var(--ink-3)", letterSpacing: ".1em", textTransform: "uppercase" }}>A customer pays KES 1,000</div>
+              <div className="st-split" aria-hidden>
+                <div style={{ flex: 97, background: "var(--green)", color: "#fff" }}>KES 970 to you</div>
+                <div style={{ flex: 3, minWidth: 54, background: "var(--accent)", color: "#15110F" }}>30</div>
+              </div>
+              <div className="st-legend"><span>Your M-Pesa</span><span>E-biz fee ({FEE})</span></div>
+              <ul style={{ listStyle: "none", padding: 0, margin: "26px 0 0", display: "grid", gap: 14 }}>
+                {[
+                  ["No monthly fee", "Open your shop and keep it open without paying anything until you sell."],
+                  ["Processing included", "The fee covers M-Pesa and card processing. No second fee from a gateway."],
+                  ["Every shilling shown", "Settings → Payments lists each payment, the fee, what you get, what's waiting and every payout."],
+                ].map(([k, v]) => (
+                  <li key={k} style={{ display: "flex", gap: 12 }}>
+                    <span aria-hidden style={{ flexShrink: 0, width: 24, height: 24, borderRadius: 99, background: "var(--good)", color: "#fff", display: "grid", placeItems: "center", fontSize: 12, fontWeight: 700, marginTop: 2 }}>✓</span>
+                    <span><b>{k}.</b> <span style={{ color: "var(--ink-2)" }}>{v}</span></span>
+                  </li>
+                ))}
+              </ul>
+              <a href={SIGNUP} className="btn btn-primary" style={{ marginTop: 26, width: "100%", justifyContent: "center" }}>Create your shop <span className="arrow">→</span></a>
+            </div>
+            <div className="st-sms" aria-hidden>
+              <div className="scr">
+                <div className="who"><b>M-PESA</b>Today</div>
+                <div className="msg">Confirmed. You have received <b>Ksh 3,346.50</b> from E-BIZ PAYOUTS for amina.e-biz.co.ke sales.</div>
+                <div className="msg">Confirmed. You have received <b>Ksh 1,940.00</b> from E-BIZ PAYOUTS for amina.e-biz.co.ke sales.</div>
+                <div className="msg" style={{ background: "var(--accent-soft)", color: "var(--ink)" }}>Each sale is paid out 24 hours after it&apos;s made, once KES 100 or more is ready.</div>
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        {/* TRUST */}
+        <Section id="trust" ariaLabel="Safety">
+          <span className="eyebrow">Built to be trusted</span>
+          <h2 className="section-title">Your shop and your money, <em>kept safe.</em></h2>
+          <div className="st-trust">
+            {[
+              ["🗄️", "var(--blue-soft)", "Every shop kept apart", "Each shop's products, orders and customers live in their own space in our database. One shop can never see another's."],
+              ["🙋", "var(--green-soft)", "Real people only", "Sign-up checks you're human and confirms your email before a shop can be created."],
+              ["✅", "var(--accent-soft)", "Payments checked twice", "A sale only counts once the payment provider confirms it, for the right shop and the right amount."],
+              ["🔒", "var(--violet-soft)", "Payout number protection", "Change where you're paid and nothing goes to the new number for 24 hours."],
+            ].map(([ic, bg, t, b]) => (
+              <div key={t}>
+                <span className="ic" style={{ background: bg }} aria-hidden>{ic}</span>
+                <h3>{t}</h3>
+                <p>{b}</p>
+              </div>
+            ))}
+          </div>
+          <p style={{ color: "var(--ink-2)", marginTop: 30 }}>
+            Need branches, your own server, ERP or POS integrations, or a fully custom storefront?{" "}
+            <a href="/get-started" style={{ color: "var(--accent-ink)", fontWeight: 600 }}>See managed E-biz →</a>
           </p>
         </Section>
 
-        <Section id="affiliates" ariaLabel="Earn as an affiliate">
-          <div style={{ ...card, padding: 36, background: "var(--accent-soft)", border: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 28, alignItems: "center" }}>
-            <div>
-              <span className="eyebrow">Not selling? Earn anyway.</span>
-              <h2 style={{ fontFamily: "var(--display)", fontWeight: 600, fontSize: "clamp(28px, 3.4vw, 42px)", letterSpacing: "-0.025em", lineHeight: 1.05, margin: "14px 0 0" }}>
-                Promote E-biz shops and see every shilling you earn in one place.
-              </h2>
-            </div>
-            <div>
-              <p style={{ color: "var(--ink-2)", lineHeight: 1.65, margin: 0 }}>
-                One E-biz account lets you join the affiliate programmes of E-biz shops, get your own link for each, and
-                follow your clicks, sales and earnings from every shop on one dashboard. Each shop pays you for its own
-                sales.
-              </p>
-              <a href={`${APP}/signup?next=/affiliate`} className="btn btn-primary" style={{ marginTop: 20 }}>
-                Become an affiliate <span className="arrow">→</span>
-              </a>
-            </div>
-          </div>
-        </Section>
-
+        {/* FAQ */}
         <Section id="faq" ariaLabel="Questions" style={{ background: "var(--bg-2)" }}>
           <span className="eyebrow">Questions</span>
-          <h2 className="section-title" style={{ marginBottom: 36 }}>
-            Good to know.
-          </h2>
-          <div style={{ display: "grid", gap: 12, maxWidth: 860 }}>
+          <h2 className="section-title" style={{ marginBottom: 36 }}>Good to know.</h2>
+          <div className="st-faq" style={{ display: "grid", gap: 12, maxWidth: 880 }}>
             {FAQS.map((f) => (
-              <details key={f.q} style={{ ...card, padding: "18px 22px" }}>
-                <summary style={{ cursor: "pointer", fontWeight: 600, fontSize: 17 }}>{f.q}</summary>
+              <details key={f.q}>
+                <summary>{f.q}</summary>
                 <p style={{ color: "var(--ink-2)", lineHeight: 1.65, margin: "12px 0 0" }}>{f.a}</p>
               </details>
             ))}
           </div>
         </Section>
 
+        {/* FINAL CTA */}
         <Section id="start-cta" ariaLabel="Create your shop">
-          <div style={{ textAlign: "center", maxWidth: 680, margin: "0 auto" }}>
-            <h2 className="section-title" style={{ margin: "0 auto" }}>
-              Your shop could be live <em>before your tea cools.</em>
-            </h2>
-            <p className="section-lede" style={{ margin: "20px auto 0" }}>No monthly fee. No gateway forms. Just your shop, on its own address.</p>
-            <a href={SIGNUP} className="btn btn-primary" style={{ marginTop: 28, fontSize: 16, padding: "14px 28px" }}>
-              Create your shop <span className="arrow">→</span>
-            </a>
+          <div className="st-final">
+            <div>
+              <h2>Your shop could be live before your tea cools.</h2>
+              <p>No monthly fee. No gateway forms. Affiliates ready to share it.</p>
+              <div className="st-cta">
+                <a href={SIGNUP} className="btn btn-primary">Create your shop <span className="arrow">→</span></a>
+                <a href={AFFILIATE_SIGNUP} className="btn btn-ghost" style={{ borderColor: "rgba(21,17,15,.3)", color: "#15110F" }}>Become an affiliate</a>
+              </div>
+            </div>
+            <div className="stack" aria-hidden>
+              <Image src={P("watch")} alt="" width={150} height={150} style={{ left: "6%", top: 10, transform: "rotate(-8deg)" }} />
+              <Image src={P("skincare")} alt="" width={150} height={150} style={{ left: "36%", top: 60, transform: "rotate(5deg)" }} />
+              <Image src={P("sneaker")} alt="" width={150} height={150} style={{ left: "58%", top: 0, transform: "rotate(-3deg)" }} />
+            </div>
           </div>
         </Section>
       </main>

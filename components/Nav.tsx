@@ -11,6 +11,7 @@ const NAV_LINKS: Array<{ id: string; label: string; href: string; page?: boolean
   { id: "comparison", label: "Compare", href: "/#comparison" },
   { id: "pricing", label: "Pricing", href: "/#pricing" },
   { id: "start", label: "Start a shop", href: "/start", page: true },
+  { id: "market", label: "Market", href: "https://market.e-biz.co.ke", page: true },
   { id: "app", label: "Mobile app", href: "/app", page: true },
   { id: "blog", label: "Blog", href: "/blog", page: true },
 ];

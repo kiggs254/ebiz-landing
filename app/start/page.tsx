@@ -11,6 +11,34 @@ const SIGNUP = `${APP}/signup`;
 const AFFILIATE_SIGNUP = `${APP}/signup?next=/affiliate`;
 const FEE = "3%";
 
+/** Line icons (24px grid, drawn with the text colour). */
+const ICONS = {
+  bag: <><path d="M6 7h12l-1 13H7L6 7z" /><path d="M9 7a3 3 0 0 1 6 0" /></>,
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  cash: <><rect x="3" y="6" width="18" height="12" rx="2" /><circle cx="12" cy="12" r="2.5" /><path d="M6.5 9.5h.01M17.5 14.5h.01" /></>,
+  target: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></>,
+  link: <><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1" /><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" /></>,
+  search: <><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></>,
+  phone: <><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18h2" /></>,
+  box: <><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z" /><path d="M3 7.5L12 12l9-4.5M12 12v9" /></>,
+  users: <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6 6 0 0 1 3.5 6" /></>,
+  zap: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
+  globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></>,
+  sparkles: <><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z" /><path d="M19 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" /></>,
+  database: <><ellipse cx="12" cy="6" rx="8" ry="3" /><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></>,
+  userCheck: <><circle cx="9" cy="8" r="4" /><path d="M2 21a7 7 0 0 1 14 0M16 11l2 2 4-4" /></>,
+  shield: <><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></>,
+  lock: <><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></>,
+};
+type IconName = keyof typeof ICONS;
+function Ico({ name, size = 20 }: { name: IconName; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      {ICONS[name]}
+    </svg>
+  );
+}
+
 export const metadata: Metadata = {
   title: "Start your online shop — affiliates promote it, no monthly fee",
   description:
@@ -91,7 +119,7 @@ function HeroArt() {
       </div>
 
       <div className="st-toast st-t1">
-        <span className="ic" style={{ background: "var(--accent)" }}>🛍</span>
+        <span className="ic" style={{ background: "var(--accent)" }}><Ico name="bag" size={18} /></span>
         <div>New order #1042<small>Studio Buds · KES 3,450</small></div>
       </div>
       <div className="st-toast st-t3">
@@ -99,7 +127,7 @@ function HeroArt() {
         <div>Wanjiku shared your shop<small>1 sale from her TikTok link</small></div>
       </div>
       <div className="st-toast st-t2">
-        <span className="ic" style={{ background: "oklch(0.58 0.12 150)" }}>✓</span>
+        <span className="ic" style={{ background: "oklch(0.58 0.12 150)" }}><Ico name="check" size={18} /></span>
         <div>KES 3,346.50 to your M-Pesa<small>After the {FEE} fee</small></div>
       </div>
     </div>
@@ -154,7 +182,7 @@ function NetworkOrbit() {
         </div>
       ))}
       <div className="st-bubble" style={{ left: "-4%", top: "31%" }}>
-        These sneakers are 🔥 and they deliver same day 👉 <u>amina.e-biz.co.ke/?ref=WANJIKU</u>
+        These sneakers are fire and they deliver same day: <u>amina.e-biz.co.ke/?ref=WANJIKU</u>
       </div>
       <div className="st-sale" style={{ right: "-3%", bottom: "16%" }}>
         <i>+</i>
@@ -375,15 +403,15 @@ export default function StartPage() {
                 </p>
                 <div className="st-benefits">
                   <div className="st-benefit">
-                    <span className="ic" style={{ background: "oklch(0.58 0.12 150 / .22)" }}>💸</span>
+                    <span className="ic" style={{ background: "oklch(0.58 0.12 150 / .22)" }}><Ico name="cash" /></span>
                     <div><h3>Pay only for sales</h3><p>No ads to buy and no fee to list. You pay the commission you chose, only on paid orders that came through an affiliate.</p></div>
                   </div>
                   <div className="st-benefit">
-                    <span className="ic" style={{ background: "oklch(0.72 0.15 38 / .22)" }}>🎯</span>
+                    <span className="ic" style={{ background: "oklch(0.72 0.15 38 / .22)" }}><Ico name="target" /></span>
                     <div><h3>You set the rules</h3><p>Pick the commission, approve affiliates yourself, give your best people a special rate, and offer their followers a discount code.</p></div>
                   </div>
                   <div className="st-benefit">
-                    <span className="ic" style={{ background: "oklch(0.72 0.16 285 / .22)" }}>🔗</span>
+                    <span className="ic" style={{ background: "oklch(0.72 0.16 285 / .22)" }}><Ico name="link" /></span>
                     <div><h3>Reach people you never could</h3><p>Every affiliate brings their own audience. One account lets them promote many shops, so they come looking for good ones like yours.</p></div>
                   </div>
                 </div>
@@ -441,7 +469,7 @@ export default function StartPage() {
           <h2 className="section-title">Everything a shop needs, <em>from day one.</em></h2>
           <div className="st-bento">
             <div className="st-tile w4">
-              <span className="ic" style={{ background: "var(--blue-soft)" }}>🔎</span>
+              <span className="ic" style={{ background: "var(--blue-soft)" }}><Ico name="search" /></span>
               <h3>Found on Google</h3>
               <p>Every shop gets its own sitemap, product and business details search engines understand, clean addresses and page titles. It stays hidden from search until it has products.</p>
               <div className="st-serp" aria-hidden>
@@ -451,34 +479,34 @@ export default function StartPage() {
               </div>
             </div>
             <div className="st-tile w2">
-              <span className="ic" style={{ background: "var(--pink-soft)" }}>📱</span>
+              <span className="ic" style={{ background: "var(--pink-soft)" }}><Ico name="phone" /></span>
               <h3>Payments, nothing to set up</h3>
               <p>M-Pesa and card through E-biz. No gateway account, no approval wait, no keys.</p>
             </div>
             <div className="st-tile w2">
-              <span className="ic" style={{ background: "var(--teal-soft)" }}>📦</span>
+              <span className="ic" style={{ background: "var(--teal-soft)" }}><Ico name="box" /></span>
               <h3>The full back office</h3>
               <p>Products and variants, stock, orders, customers, coupons, delivery zones and fees, emails.</p>
             </div>
             <div className="st-tile w2">
-              <span className="ic" style={{ background: "var(--green-soft)" }}>👥</span>
+              <span className="ic" style={{ background: "var(--green-soft)" }}><Ico name="users" /></span>
               <h3>Your team, the right access</h3>
               <p>Invite staff as Manager or Staff. Everyone signs in as themselves, so you know who changed what.</p>
             </div>
             <div className="st-tile w2">
-              <span className="ic" style={{ background: "var(--accent-soft)" }}>⚡</span>
+              <span className="ic" style={{ background: "var(--accent-soft)" }}><Ico name="zap" /></span>
               <h3>Fast on any phone</h3>
               <p>Pages are built on the server and served over HTTPS, so they open quickly even on a slow connection.</p>
             </div>
             <div className="st-tile w3">
               <span className="soon tag mono" style={{ fontSize: 11 }}>Coming soon</span>
-              <span className="ic" style={{ background: "var(--accent-soft)" }}>🌐</span>
+              <span className="ic" style={{ background: "var(--accent-soft)" }}><Ico name="globe" /></span>
               <h3>Your own domain</h3>
               <p>Point yourshop.com at your E-biz shop, with the security certificate handled for you.</p>
             </div>
             <div className="st-tile w3">
               <span className="soon tag mono" style={{ fontSize: 11 }}>Coming soon</span>
-              <span className="ic" style={{ background: "var(--violet-soft)" }}>✨</span>
+              <span className="ic" style={{ background: "var(--violet-soft)" }}><Ico name="sparkles" /></span>
               <h3>AI that edits your design</h3>
               <p>Describe the change (“make it feel like a bakery”) and see it in a preview before anything goes live.</p>
             </div>
@@ -504,7 +532,7 @@ export default function StartPage() {
                   ["Every shilling shown", "Settings → Payments lists each payment, the fee, what you get, what's waiting and every payout."],
                 ].map(([k, v]) => (
                   <li key={k} style={{ display: "flex", gap: 12 }}>
-                    <span aria-hidden style={{ flexShrink: 0, width: 24, height: 24, borderRadius: 99, background: "var(--good)", color: "#fff", display: "grid", placeItems: "center", fontSize: 12, fontWeight: 700, marginTop: 2 }}>✓</span>
+                    <span aria-hidden style={{ flexShrink: 0, width: 24, height: 24, borderRadius: 99, background: "var(--good)", color: "#fff", display: "grid", placeItems: "center", fontSize: 12, fontWeight: 700, marginTop: 2 }}><Ico name="check" size={14} /></span>
                     <span><b>{k}.</b> <span style={{ color: "var(--ink-2)" }}>{v}</span></span>
                   </li>
                 ))}
@@ -528,13 +556,13 @@ export default function StartPage() {
           <h2 className="section-title">Your shop and your money, <em>kept safe.</em></h2>
           <div className="st-trust">
             {[
-              ["🗄️", "var(--blue-soft)", "Every shop kept apart", "Each shop's products, orders and customers live in their own space in our database. One shop can never see another's."],
-              ["🙋", "var(--green-soft)", "Real people only", "Sign-up checks you're human and confirms your email before a shop can be created."],
-              ["✅", "var(--accent-soft)", "Payments checked twice", "A sale only counts once the payment provider confirms it, for the right shop and the right amount."],
-              ["🔒", "var(--violet-soft)", "Payout number protection", "Change where you're paid and nothing goes to the new number for 24 hours."],
+              ["database", "var(--blue-soft)", "Every shop kept apart", "Each shop's products, orders and customers live in their own space in our database. One shop can never see another's."],
+              ["userCheck", "var(--green-soft)", "Real people only", "Sign-up checks you're human and confirms your email before a shop can be created."],
+              ["shield", "var(--accent-soft)", "Payments checked twice", "A sale only counts once the payment provider confirms it, for the right shop and the right amount."],
+              ["lock", "var(--violet-soft)", "Payout number protection", "Change where you're paid and nothing goes to the new number for 24 hours."],
             ].map(([ic, bg, t, b]) => (
               <div key={t}>
-                <span className="ic" style={{ background: bg }} aria-hidden>{ic}</span>
+                <span className="ic" style={{ background: bg }} aria-hidden><Ico name={ic as IconName} /></span>
                 <h3>{t}</h3>
                 <p>{b}</p>
               </div>

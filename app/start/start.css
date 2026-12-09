@@ -286,3 +286,7 @@
   .st-orbit .flow { display: none; }
 }
 .st-hero-grid > *, .st-net-grid > *, .st-money > *, .st-final > * { min-width: 0; }
+
+/* Line icons take the tile's text colour */
+.st-tile .ic, .st-trust .ic { color: var(--ink); }
+.st-benefit .ic { color: #FAFAF7; }
